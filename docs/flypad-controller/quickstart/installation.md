@@ -48,8 +48,8 @@ for Bonsai and for the necessary packages:
     2. Click on `Manage Packages`.
     3. Select `All` in _Package source_.
     4. Search and install the following packages:
+        - CF.Harp.FlyPADController (ID: CF.Harp.FlyPADController)
         - Bonsai - Starter Pack (ID: Bonsai.StarterPack)
-        - Bonsai - Harp Library (ID: Bonsai.Harp)
         - Bonsai - Harp Design Library (ID: Bonsai.Harp.Design)
 
 :::warning[warning]
@@ -59,11 +59,7 @@ For the time being, Bonsai is only available for Windows.
 :::
 
 :::note[device interface package]
-A dedicated `Harp.FlyPad` interface package, exposing each register as a named Bonsai operator, is
-not published yet. Until then, the device registers are accessed by address with the generic
-operators of the `Bonsai.Harp` package, as shown in the [Example](./example.md) section.
-
 The existing [`Bonsai.FlyPad`](https://www.nuget.org/packages/Bonsai.FlyPad/) package targets the
-original FTDI based flyPAD multiplexer and does **not** apply to the Harp FlyPAD Controller.
+original FPGA-based FlyPAD multiplexer and does **not** apply to the Harp FlyPAD Controller.
 :::
 

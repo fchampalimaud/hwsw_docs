@@ -9,7 +9,7 @@ description: A first stimulation protocol with pulses and ramps
 ---
 
 The examples below list the register writes needed for common stimulation protocols. In Bonsai,
-each write can be sent to the device with a `CreateMessage` operator (from `Bonsai.Harp`), using the
+each write can be sent to the device with a `CreateMessage` operator (from `CF.Harp.CurrentDriver`), using the
 register address and type shown in the [register summary](../registers.md#register-summary), connected
 to the `Device` operator.
 

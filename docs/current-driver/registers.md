@@ -6,7 +6,6 @@ sidebar_position: 2
 ---
 
 ## Registers
-
 The [Harp protocol](https://harp-tech.org/protocol/BinaryProtocol-8bit.html) relies on registers with specific functionalities and data types, and are essentially used to exchange information with the device.
 
 The Harp Current Driver registers are declared in the device's [`device.yml`](https://github.com/fchampalimaud/device.currentdriver/blob/main/device.yml) file.
@@ -22,7 +21,6 @@ A bit mask is a binary pattern used to manipulate specific bits within a value. 
 ---
 
 ## LED current
-
 The current of each LED output is configured, in **mA**, through the `Led0Current` and `Led1Current`
 registers. The accepted range is **0 to 500 mA**. In the `Manual` [channel mode](#channel-modes),
 the new value is applied immediately.
@@ -56,7 +54,7 @@ i.e. `Dac0Voltage` = 2500 mV corresponds to 250 mA in the `LED0` output.
 ## LED drivers
 
 Each LED driver can be enabled or disabled without changing its configured set point. Both drivers
-are enabled after power-up.
+are disabled after power-up.
 
 For each one of the registers `LedEnable`, `LedDisable` and `LedState`, you can set the correspondent
 bit mask for the LED output(s) you need to configure:
@@ -74,7 +72,6 @@ bit mask for the LED output(s) you need to configure:
 ---
 
 ## Pulses
-
 The pulse function makes a channel alternate between its configured value and zero. It is enabled
 through the `PulseEnable` register, using the same bit mask as the [LED drivers](#led-drivers):
 
@@ -100,7 +97,6 @@ Configure the frequency before the duty cycle, as the pulse timings are computed
 ---
 
 ## Ramps
-
 Ramps make the transitions between two different values of a channel linear over time, instead of
 immediate. The duration of the ramp of each channel is configured, in **ms**, through the
 `RampLed0` and `RampLed1` registers (1 to 65535 ms).
@@ -122,16 +118,15 @@ Ramps are only applied while the pulse function of the corresponding channel is 
 ---
 
 ## Channel modes
-
 Each channel can operate in one of four modes, configured through the `Channel0Mode` and
 `Channel1Mode` registers using the following group mask:
 
 | Name                          | Value | Description                                                                                               |
 |-------------------------------|-------|-----------------------------------------------------------------------------------------------------------|
 | `Manual`                      | 0     | The output changes as soon as a new current/voltage value is written (default).                           |
-| `Protocol`                    | 1     | The protocol is configured beforehand and started/stopped in software.                                    |
-| `StartProtocolTrigger`        | 2     | The protocol is configured beforehand and started when the respective DI goes from LOW to HIGH.           |
-| `StartAndStopProtocolTrigger` | 3     | The protocol starts when the respective DI goes from LOW to HIGH and stops when it goes from HIGH to LOW. |
+| `Protocol`                    | 1     | The protocol is configured beforehand and triggered in software.                                    |
+| `StartProtocolTrigger`        | 2     | The protocol settings must be defined beforehand and triggered in hardware when the respective DI state changes from LOW to HIGH.           |
+| `StartAndStopProtocolTrigger` | 3     | The protocol starts when the respective DI state changes from LOW to HIGH and ends when it changes from HIGH to LOW. |
 
 Channel 0 is triggered by `DI0` and channel 1 by `DI1`.
 
@@ -141,7 +136,6 @@ Changing the mode of a channel resets it and sets its output to zero. When switc
 :::
 
 ### Protocols
-
 In the protocol modes, the current/voltage, pulse and ramp configuration of the channel is stored
 and only applied to the output when the protocol starts. A protocol is defined by:
 
@@ -171,7 +165,6 @@ In the `Protocol` mode, the protocols are started and stopped through the `Enabl
 :::
 
 ### Channel state
-
 The `ChannelState` event reports whether each channel output is at a non-zero value (bit set, HIGH)
 or at zero (bit cleared, LOW). An event is sent every time a channel reaches one of these states,
 i.e. on each pulse edge, at the end of each ramp, or when a new value is applied immediately. The
@@ -185,11 +178,9 @@ the `EnableEvents` register bit mask is set, specifically `ChannelState`(0x2).
 ---
 
 ## Digital IOs
-
 Two digital inputs and two digital outputs are available in the device.
 
 ### Digital inputs
-
 The state of the digital inputs is reported by the `DigitalInputState` event, which is emitted every
 time a transition is detected on an input line. The digital inputs are also used as hardware triggers
 for the [protocols](#protocols). The register uses the following bit mask:
@@ -205,7 +196,6 @@ the `EnableEvents` register bit mask is set, specifically `DIs`(0x1).
 :::
 
 ### Digital outputs
-
 The digital outputs can be controlled through the registers `OutputSet`, `OutputClear`,
 `OutputToggle` and `OutputState`.
 
@@ -231,7 +221,6 @@ at the same time.
 ---
 
 ## Events
-
 The events published by the device are configured through the `EnableEvents` register, using the
 bit mask below. Only the events whose bit is set are sent by the device. Both events are enabled by
 default.
@@ -244,7 +233,6 @@ default.
 ---
 
 ## Register summary
-
 | Address | Register                | Access | Type  | Description                                            |
 |---------|-------------------------|--------|-------|--------------------------------------------------------|
 | 32      | `DigitalInputState`     | Event  | U8    | State of the digital inputs.                           |

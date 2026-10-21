@@ -38,7 +38,6 @@ configuring the current of the output.
 ---
 
 ## DAC voltage
-
 The voltage of each DAC output is configured, in **mV**, through the `Dac0Voltage` and `Dac1Voltage`
 registers. The accepted range is **0 to 5000 mV**.
 
@@ -46,17 +45,10 @@ The DAC of each channel is shared between its DAC output and its LED output. For
 `DacXVoltage` value corresponds to a current of:
 
 ```
-I_LED [mA] = DacXVoltage [mV] / 5
+I_LED [mA] = DacXVoltage [mV] / 10
 ```
 
-i.e. `Dac0Voltage` = 2500 mV corresponds to the full scale of 500 mA in the `LED0` output.
-
-:::caution[pulses and ramps]
-In the current firmware version, the pulse and ramp functions act on the value of the `DacXVoltage`
-registers. To generate pulses or ramps on an LED output, configure the corresponding `DacXVoltage`
-register (with values up to 2500 mV, according to the equation above) instead of the `LedXCurrent`
-register.
-:::
+i.e. `Dac0Voltage` = 2500 mV corresponds to 250 mA in the `LED0` output.
 
 ---
 

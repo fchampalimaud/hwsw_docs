@@ -1,7 +1,10 @@
 ---
 sidebar_position: 2
+title: Harp Current Driver Registers
+sidebar_label: Device Registers
+description: 'Registers of the Harp Current Driver. Current, voltage, pulses, ramps, protocols and digital inputs and outputs.'
 ---
-# Device Registers
+# Harp Current Driver Registers
 
 ---
 
@@ -10,7 +13,7 @@ The [Harp protocol](https://harp-tech.org/protocol/BinaryProtocol-8bit.html) rel
 
 The Harp Current Driver registers are declared in the device's [`device.yml`](https://github.com/fchampalimaud/device.currentdriver/blob/main/device.yml) file.
 
-These register names are used by the software and will be described here according with their functionality, for quick reference and easier understanding.
+These register names are used by the software and will be described here according to their functionality, for quick reference and easier understanding.
 
 Some registers support multiple states, by using bit masks, where each bit represents a specific state. In contrast, group masks are typically used for configuration, allowing only one state to be active at a time.
 
@@ -56,7 +59,7 @@ i.e. `Dac0Voltage` = 2500 mV corresponds to 250 mA in the `LED0` output.
 Each LED driver can be enabled or disabled without changing its configured set point. Both drivers
 are disabled after power-up.
 
-For each one of the registers `LedEnable`, `LedDisable` and `LedState`, you can set the correspondent
+For each one of the registers `LedEnable`, `LedDisable` and `LedState`, you can set the corresponding
 bit mask for the LED output(s) you need to configure:
 
 | Name  | Hex mask | Binary mask |
@@ -91,7 +94,9 @@ rounded to the millisecond. At high frequencies, choose duty cycles that result 
 (e.g. at 100 Hz, the period is 10 ms and each 10 % of duty cycle corresponds to 1 ms).
 
 :::tip[configuration order]
-Configure the frequency before the duty cycle, as the pulse timings are computed from both values.
+In the `Manual` [channel mode](#channel-modes), the pulse registers are only applied on the next write of the
+current or voltage of the channel. Configure the frequency, the duty cycle and `PulseEnable` first, and write the
+current last.
 :::
 
 ---
@@ -140,9 +145,9 @@ In the protocol modes, the current/voltage, pulse and ramp configuration of the 
 and only applied to the output when the protocol starts. A protocol is defined by:
 
 - `Protocol0Delay` / `Protocol1Delay`: time between the start of the protocol and the moment the
-  output goes to the configured value (0 to 65535). A value of 0 applies it immediately.
+  output goes to the configured value, in **ms** (0 to 65535). A value of 0 applies it immediately.
 - `Protocol0Duration` / `Protocol1Duration`: time the output is held at the configured value before
-  returning to zero (0 to 65535). A value of 0 keeps the output on until the protocol is stopped.
+  returning to zero, in **ms** (0 to 65535). A value of 0 keeps the output on until the protocol is stopped.
   The duration is ignored in the `StartAndStopProtocolTrigger` mode, where the protocol only ends
   on the falling edge of the DI.
 
@@ -171,7 +176,7 @@ i.e. on each pulse edge, at the end of each ramp, or when a new value is applied
 register uses the same bit mask as the [LED drivers](#led-drivers).
 
 :::tip[events]
-If no events are received from the `ChannelState` register, ensure that the correspondent bit of
+If no events are received from the `ChannelState` register, ensure that the corresponding bit of
 the `EnableEvents` register bit mask is set, specifically `ChannelState`(0x2).
 :::
 
@@ -191,7 +196,7 @@ for the [protocols](#protocols). The register uses the following bit mask:
 | DI1   | 0x02     | 0b00000010  |
 
 :::tip[events]
-If no events are received from the `DigitalInputState` register, ensure that the correspondent bit of
+If no events are received from the `DigitalInputState` register, ensure that the corresponding bit of
 the `EnableEvents` register bit mask is set, specifically `DIs`(0x1).
 :::
 
@@ -199,7 +204,7 @@ the `EnableEvents` register bit mask is set, specifically `DIs`(0x1).
 The digital outputs can be controlled through the registers `OutputSet`, `OutputClear`,
 `OutputToggle` and `OutputState`.
 
-For each one of these registers, you can set the correspondent bit mask for the digital output(s) you
+For each one of these registers, you can set the corresponding bit mask for the digital output(s) you
 need to configure:
 
 | Name  | Hex mask | Binary mask |
@@ -257,10 +262,10 @@ default.
 | 51      | `RampLed0`              | Write  | U16   | Duration of the channel 0 ramps, in ms.                |
 | 52      | `RampLed1`              | Write  | U16   | Duration of the channel 1 ramps, in ms.                |
 | 53      | `RampConfig`            | Write  | U8    | Specifies on which transitions the ramps are applied.  |
-| 54      | `Protocol0Duration`     | Write  | U16   | Duration of the channel 0 protocol.                    |
-| 55      | `Protocol1Duration`     | Write  | U16   | Duration of the channel 1 protocol.                    |
-| 56      | `Protocol0Delay`        | Write  | U16   | Delay of the channel 0 protocol.                       |
-| 57      | `Protocol1Delay`        | Write  | U16   | Delay of the channel 1 protocol.                       |
+| 54      | `Protocol0Duration`     | Write  | U16   | Duration of the channel 0 protocol, in ms.             |
+| 55      | `Protocol1Duration`     | Write  | U16   | Duration of the channel 1 protocol, in ms.             |
+| 56      | `Protocol0Delay`        | Write  | U16   | Delay of the channel 0 protocol, in ms.                |
+| 57      | `Protocol1Delay`        | Write  | U16   | Delay of the channel 1 protocol, in ms.                |
 | 58      | `EnableProtocol`        | Write  | U8    | Starts the protocol of the specified channels.         |
 | 59      | `DisableProtocol`       | Write  | U8    | Stops the protocol of the specified channels.          |
 | 60      | `Channel0Mode`          | Write  | U8    | Mode of operation of channel 0.                        |

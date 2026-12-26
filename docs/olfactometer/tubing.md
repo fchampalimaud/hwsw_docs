@@ -1,8 +1,11 @@
 ---
 sidebar_position: 6
+title: Harp Olfactometer Tubing and Vials
+sidebar_label: Tubing and Vials
+description: 'Tubing, fittings and vials recommended for the Harp Olfactometer.'
 ---
 
-# Tubing and Vials
+# Harp Olfactometer Tubing and Vials
 
 ---
 
@@ -47,9 +50,9 @@ Septa vials are used to store the odorants. The septum (the sealing disc) mainta
 To insert tubing into the vial, the septum must be perforated. This can be done using a needle or a punch tool, allowing for a snug fit that prevents leaks.
 
 :::tip[Recommended tools]
-We recommend to use a 3 mm punch for 1/8" tubing and a 16G needle for 1/16" tubing.
+We recommend using a 3 mm punch for 1/8" tubing and a 16G needle for 1/16" tubing.
 :::
 
-:::warning[Do not immerge tubing]
-Make sure to not immerge any of the vial tubes in the odor liquid.
+:::warning[Do not immerse tubing]
+Make sure to not immerse any of the vial tubes in the odor liquid.
 :::

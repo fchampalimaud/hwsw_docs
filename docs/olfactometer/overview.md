@@ -1,10 +1,13 @@
 ---
 sidebar_position: 1
+title: Harp Olfactometer
+sidebar_label: Device Overview
+description: 'Modular odor delivery system with up to four odor channels: architecture, mode of operation, connectors and specifications.'
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 
-# Device Overview
+# Harp Olfactometer
 
 ---
 
@@ -12,11 +15,21 @@ import ThemedImage from '@theme/ThemedImage';
 
 The Harp Olfactometer is a versatile odor delivery system designed for neuroscience and behavioral research. Its modular system design enables precise multi-odor delivery with multi-channel mixing capability and low odor delivery latency.
 
-The [Harp Standard](https://harp-tech.org/) implementation ensure precise hardware time-stamping, logging of stream events (valves switching, flow rates and more) as well as seamless clock synchronization between Harp devices. It also offers flexible control options via software or external TTL pulses.
+The [Harp Standard](https://harp-tech.org/) implementation ensures precise hardware time-stamping, logging of stream events (valves switching, flow rates and more) as well as seamless clock synchronization between Harp devices. It also offers flexible control options via software or external TTL pulses.
 
 Open source design files, available in the [device's repository](https://github.com/harp-tech/device.olfactometer) provide the implementation of the proposed [architecture](#architecture), allowing developers to integrate various valves, flow meters, or mass flow controllers.
 
 This documentation presents one possible implementation of the Harp Olfactometer, aiming to deliver an electromechanical compact, user-friendly, and easily deployable solution.
+
+<br />
+
+<center>
+<img
+  width="480"
+  alt="Harp Olfactometer, seen from the front panel"
+  src={useBaseUrl('/img/devices/olfactometer/device.webp')}
+/>
+</center>
 
 ---
 
@@ -40,8 +53,8 @@ The output of the flowmeters (assigned to odor channels) are connected to four t
   width="700"
   alt="OLF main diagram"
   sources={{
-    light: useBaseUrl('/olf/OLF_diagram_main.svg'),
-    dark: useBaseUrl('/olf/OLF_diagram_main_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/diagram_main.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/diagram_main_dark.svg'),
   }}
 />
 </center>
@@ -65,8 +78,8 @@ An optional end-valve with two synchronous three-way valves, receives both the o
   width="700"
   alt="OLF manifold end valve"
   sources={{
-    light: useBaseUrl('/olf/OLF_diagram_manifold_with_endvalve_2x.svg'),
-    dark: useBaseUrl('/olf/OLF_diagram_manifold_with_endvalve_2x_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/diagram_manifold_with_endvalve_2x.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/diagram_manifold_with_endvalve_2x_dark.svg'),
   }}
 />
 </center>
@@ -79,7 +92,7 @@ An optional end-valve with two synchronous three-way valves, receives both the o
 - **Odor Lines:** 4x adjustable [0-100 mL/min] (one can be reconfigured as a carrier)
 - **Odor and Check Control:** Allows to control up to four odor and four check valves (≥v2.0)
 - **End Valves Control:** Allows to control up to two end valves
-- **TTL Control:** Odor, check and end valves can be controlled externally via TTL
+- **TTL Control:** Odor and end valves can be controlled externally via TTL
 - **Odor Mixture Support:** Allows multiple odor combinations
 
 ---
@@ -92,8 +105,8 @@ An optional end-valve with two synchronous three-way valves, receives both the o
 <ThemedImage
   alt="Front Panel"
   sources={{
-    light: useBaseUrl('/olf/front_panel.svg'),
-    dark: useBaseUrl('/olf/front_panel_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/front_panel.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/front_panel_dark.svg'),
   }}
 />
 </center>
@@ -113,14 +126,14 @@ An optional end-valve with two synchronous three-way valves, receives both the o
 <ThemedImage
   alt="Back Panel"
   sources={{
-    light: useBaseUrl('/olf/back_panel.svg'),
-    dark: useBaseUrl('/olf/back_panel_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/back_panel.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/back_panel_dark.svg'),
   }}
 />
 </center>
 <br />
 - **Clock Sync Input [CLK SYNC]:** 1x Stereo jack clock input
-- **Computer Interface [USB]:** 1x USB Type-B
+- **Computer Interface [USB]:** 1x USB Mini-B
 - **Power Supply [24V DC]:** 1x 24V barrel jack
 - **Air Inlet [AIR IN]:** 1x Push-in 8 mm tube
 - **TTL signals [EXT CTRL]:** 1x Screw terminal

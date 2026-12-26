@@ -1,7 +1,10 @@
 ---
 sidebar_position: 2
+title: Harp FlyPAD Controller Registers
+sidebar_label: Device Registers
+description: 'Registers of the Harp FlyPAD Controller. Acquisition, capacitance values, digital inputs and outputs, and events.'
 ---
-# Device Registers
+# Harp FlyPAD Controller Registers
 
 ---
 
@@ -11,7 +14,7 @@ The [Harp protocol](https://harp-tech.org/protocol/BinaryProtocol-8bit.html) rel
 
 The Harp FlyPAD Controller registers are declared in the device's `device.yml` file. 
 
-These register names are used by the software and will be described here according with their functionality, for quick reference and easier understanding.
+These register names are used by the software and will be described here according to their functionality, for quick reference and easier understanding.
 
 Some registers support multiple states, by using bit masks, where each bit represents a specific state. In contrast, group masks are typically used for configuration, allowing only one state to be active at a time.
 
@@ -69,7 +72,7 @@ time a transition is detected on an input line. The register uses the following 
 | DI1   | 0x02     | 0b00000010  |
 
 :::tip[events]
-If no events are received from the `DigitalInputState` register, ensure that the correspondent bit of
+If no events are received from the `DigitalInputState` register, ensure that the corresponding bit of
 the `EnableEvents` register bit mask is set, specifically `DigitalInputs`(0x1).
 :::
 
@@ -78,7 +81,7 @@ the `EnableEvents` register bit mask is set, specifically `DigitalInputs`(0x1).
 The digital outputs can be controlled through the registers `DigitalOutputSet`, `DigitalOutputClear`,
 `DigitalOutputToggle` and `DigitalOutputState`.
 
-For each one of these registers, you can set the correspondent bit mask for the digital output(s) you
+For each one of these registers, you can set the corresponding bit mask for the digital output(s) you
 need to configure:
 
 | Name  | Hex mask | Binary mask |

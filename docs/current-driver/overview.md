@@ -1,6 +1,8 @@
 ---
 sidebar_position: 1
-title: Device Overview
+title: Harp Current Driver
+sidebar_label: Device Overview
+description: 'Two channel precision current source for optogenetics, up to 500 mA: architecture, mode of operation, connectors and specifications.'
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
@@ -26,6 +28,16 @@ a precise current drive, such as controlling electromagnetic brakes.
 As with every Harp device, all events are time-stamped by the device and synchronized with the
 remaining Harp devices of the rig, and the digital inputs and outputs can be used to align the
 stimulation with other non-Harp events of the experiment.
+
+<br />
+
+<center>
+<img
+  width="480"
+  alt="Harp Current Driver in its enclosure"
+  src={useBaseUrl('/img/devices/current-driver/device.webp')}
+/>
+</center>
 
 ---
 
@@ -59,7 +71,7 @@ disables the output independently of the firmware.
 
 ## Mode of Operation
 
-At power-up both LED drivers are enabled with a set point of **0 mA**, and the DAC outputs are at
+At power-up both LED drivers are disabled, with a set point of **0 mA**, and the DAC outputs are at
 **0 V**. The output of each channel is controlled by software:
 
 - **Current mode:** writing a value in mA to [`Led0Current`/`Led1Current`](./registers.md#led-current)
@@ -117,8 +129,8 @@ software and can be used to drive external hardware from the same time base.
   width="600"
   alt="Harp Current Driver"
   sources={{
-    light: useBaseUrl('/img/devices/current_driver_pcb.png'),
-    dark: useBaseUrl('/img/devices/current_driver_pcb'),
+    light: useBaseUrl('/img/devices/current-driver/pcb.webp'),
+    dark: useBaseUrl('/img/devices/current-driver/pcb.webp'),
   }}
 />
 </center>
@@ -156,7 +168,7 @@ expected error is ≈ 0.9 % of the set point, while at 50 mA and above it is bel
 <p></p>
 
 :::warning[power dissipation]
-The current that is not dropped on the LED is dissipated by the channel's MOSFET. The worst case
+The voltage that is not dropped on the LED is dissipated by the channel's MOSFET. The worst case
 happens at full current with a 12 V supply and a low forward voltage load (≈ 4.8 W per channel for an
 IR LED with V<sub>F</sub> ≈ 1.2 V at 500 mA). Whenever possible, use the **9 V** supply option, or a
 supply voltage just above the forward voltage of the LED, to reduce the dissipated power. A short

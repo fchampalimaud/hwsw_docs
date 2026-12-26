@@ -1,10 +1,11 @@
 ---
 sidebar_position: 1
-sidebar_label: Installation
 description: Initial setup description 
+title: Harp Olfactometer Installation
+sidebar_label: Installation
 ---
 
-# Installation
+# Harp Olfactometer Installation
 
 ---
 
@@ -15,7 +16,7 @@ description: Initial setup description
 
 :::info[air filter]
 
-To prevent particles to enter the air line, and potentially damaging the valves/flowmeters a filter with a maximum particulate size of **50 microns** is recommended.
+To prevent particles from entering the air line, and potentially damaging the valves/flowmeters a filter with a maximum particulate size of **50 microns** is recommended.
 
 :::
 
@@ -28,7 +29,7 @@ The absolute maximum air input pressure is **115 psig / 8 bar**.
 :::
 
 ### Step 2: Clock Synchronization
-1. If using a Harp clock synchronizer board, connect the correspondent audio cable to the **clock sync (CLK SYNC)** input.
+1. If using a Harp clock synchronizer board, connect the corresponding audio cable to the **clock sync (CLK SYNC)** input.
 
 ### Step 3: Power Connection
 1. Plug the **24V DC power adapter** into the barrel connector at the back panel, ensuring that the air supply is active before powering on the device.

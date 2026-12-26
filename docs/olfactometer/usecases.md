@@ -1,10 +1,13 @@
 ---
 sidebar_position: 5
+title: Harp Olfactometer Use Cases
+sidebar_label: Use Cases
+description: 'Setups with one, two or more Harp Olfactometers, with a mixing manifold and an end valve.'
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 
-# Use Cases
+# Harp Olfactometer Use Cases
 
 ---
 
@@ -28,8 +31,8 @@ A single olfactometer with an end valve supports up to three odor channels. Chan
   width="400"
   alt="OLF diagram 1 device"
   sources={{
-    light: useBaseUrl('/olf/OLF_diagram_1x_device.svg'),
-    dark: useBaseUrl('/olf/OLF_diagram_1x_device_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/diagram_1x_device.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/diagram_1x_device_dark.svg'),
   }}
 />
 </center>
@@ -39,7 +42,7 @@ A single olfactometer with an end valve supports up to three odor channels. Chan
 
 ## Two Olfactometers
 
-When using two olfactometers with an end valve, all odor channels become available for use. The Channel 4 carrier line from one olfactometer is connected to the end valve (carrier 0), while the Channel 4 carrier line from the second olfactometer is connected to the manifold (carrier 1). All odor lines are connected through a shared 8-port manifold. The total carrier flow is equals the sum of the auxiliary carrier flow and the combined flow of the odor channels used at each delivery.
+When using two olfactometers with an end valve, all odor channels become available for use. The Channel 4 carrier line from one olfactometer is connected to the end valve (carrier 0), while the Channel 4 carrier line from the second olfactometer is connected to the manifold (carrier 1). All odor lines are connected through a shared 8-port manifold. The total carrier flow equals the sum of the auxiliary carrier flow and the combined flow of the odor channels used at each delivery.
 
 <br />
 
@@ -48,8 +51,8 @@ When using two olfactometers with an end valve, all odor channels become availab
   width="480"
   alt="OLF diagram 2 devices"
   sources={{
-    light: useBaseUrl('/olf/OLF_diagram_2x_device.svg'),
-    dark: useBaseUrl('/olf/OLF_diagram_2x_device_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/diagram_2x_device.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/diagram_2x_device_dark.svg'),
   }}
 />
 </center>
@@ -58,7 +61,7 @@ When using two olfactometers with an end valve, all odor channels become availab
 
 ## Multiple Olfactometers
 
-The modular design of the olfactometer devices allows them to be cascaded to accommodate a large number of odors. Two carrier lines are used - one connected to the first manifold and the other to the end valve. To enable mixing of more than 8 odor, manifolds are cascaded: the output of each manifold is connected to the input of the next, forming a sequential chain. The total carrier flow is equals the sum of the auxiliary carrier flow and the combined flow of the odor channels used at each delivery.
+The modular design of the olfactometer devices allows them to be cascaded to accommodate a large number of odors. Two carrier lines are used - one connected to the first manifold and the other to the end valve. To enable mixing of more than 8 odors, manifolds are cascaded: the output of each manifold is connected to the input of the next, forming a sequential chain. The total carrier flow equals the sum of the auxiliary carrier flow and the combined flow of the odor channels used at each delivery.
 
 <br />
 
@@ -67,8 +70,8 @@ The modular design of the olfactometer devices allows them to be cascaded to acc
   width="1000"
   alt="OLF diagram 2+ devices"
   sources={{
-    light: useBaseUrl('/olf/OLF_diagram_3x_device.svg'),
-    dark: useBaseUrl('/olf/OLF_diagram_3x_device_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/diagram_3x_device.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/diagram_3x_device_dark.svg'),
   }}
 />
 </center>

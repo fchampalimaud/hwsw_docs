@@ -2,46 +2,424 @@
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
  * work well for content-centric websites.
+ *
+ * The look follows the Hardware and Software Platform website (`index_main.html` and
+ * `harp.html`): Inter and JetBrains Mono, slate colours, white cards with soft shadows
+ * over the animated neuron background. The dark mode only exists here, and uses the same
+ * slate scale.
  */
 
-/* Champalimaud Foundation brand colours, taken from the logo (`static/img/logo.svg`).
-   `--cf-blue` is the logo blue itself; the darker steps are used where white text has
-   to stay readable on top of the colour, such as the homepage hero banner. */
+/* Variables with the same names and values as in the website. */
 :root {
-  --cf-blue: #00adef;
-  --cf-blue-mid: #0090c9;
-  --cf-blue-dark: #0077a5;
+  --bg-color: #ffffff;
+  --surface-color: #f8fafc;
+  --card-color: #ffffff;
+  --primary-accent: #0f172a; /* Slate 900 */
+  --secondary-accent: #475569; /* Slate 600 */
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --link-hover: #2563eb;
+  --hairline: rgba(0, 0, 0, 0.05);
+  --hairline-strong: rgba(15, 23, 42, 0.12);
+  --navbar-color: rgba(255, 255, 255, 0.9);
+  --title-gradient: linear-gradient(45deg, #0f172a, #64748b);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.07);
+  --card-radius: 12px;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Infima primary palette, derived from the Champalimaud Foundation blue above.
-   Light mode uses `--cf-blue-dark`, which keeps link text at 5:1 contrast on white;
-   the pure logo blue would only reach 2.6:1 and is used in dark mode instead. */
-:root {
-  --ifm-color-primary: var(--cf-blue-dark);
-  --ifm-color-primary-dark: #006b95;
-  --ifm-color-primary-darker: #00658c;
-  --ifm-color-primary-darkest: #005374;
-  --ifm-color-primary-light: #0083b6;
-  --ifm-color-primary-lighter: #0089be;
-  --ifm-color-primary-lightest: #009bd7;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-}
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: var(--cf-blue);
-  --ifm-color-primary-dark: #009cd7;
-  --ifm-color-primary-darker: #0093cb;
-  --ifm-color-primary-darkest: #0079a7;
-  --ifm-color-primary-light: #14b4f0;
-  --ifm-color-primary-lighter: #1fb7f1;
-  --ifm-color-primary-lightest: #38bff3;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --bg-color: #0b1120;
+  --surface-color: #1e293b;
+  --card-color: #0f172a;
+  --primary-accent: #f1f5f9;
+  --secondary-accent: #94a3b8;
+  --text-main: #e2e8f0;
+  --text-muted: #a3b1c6;
+  --link-hover: #60a5fa;
+  --hairline: rgba(148, 163, 184, 0.16);
+  --hairline-strong: rgba(148, 163, 184, 0.28);
+  --navbar-color: rgba(11, 17, 32, 0.88);
+  --title-gradient: linear-gradient(45deg, #f8fafc, #94a3b8);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
-table {
-  display: table;
-  width: initial;
-  margin: 0 auto;
+/* Infima variables, for both modes: the colours come from the variables above. The `html`
+   in the selector is needed to override the dark mode rule of Infima. */
+:root,
+html[data-theme='dark'] {
+  --ifm-color-primary: var(--primary-accent);
+  --ifm-color-primary-dark: var(--primary-accent);
+  --ifm-color-primary-darker: var(--primary-accent);
+  --ifm-color-primary-darkest: var(--primary-accent);
+  --ifm-color-primary-light: var(--secondary-accent);
+  --ifm-color-primary-lighter: var(--secondary-accent);
+  --ifm-color-primary-lightest: var(--secondary-accent);
+
+  --ifm-background-color: var(--bg-color);
+  --ifm-background-surface-color: var(--card-color);
+  --ifm-font-color-base: var(--text-main);
+  --ifm-heading-color: var(--primary-accent);
+  --ifm-toc-border-color: var(--hairline);
+  --ifm-hr-background-color: var(--hairline-strong);
+  --ifm-hr-height: 1px;
+
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: var(--font-mono);
+  --ifm-line-height-base: 1.65;
+  --ifm-code-font-size: 88%;
+  --ifm-code-border-radius: 6px;
+  --ifm-pre-border-radius: var(--card-radius);
+
+  --ifm-link-color: var(--primary-accent);
+  --ifm-link-hover-color: var(--link-hover);
+
+  --ifm-navbar-background-color: var(--navbar-color);
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--text-main);
+  --ifm-navbar-link-hover-color: var(--link-hover);
+  --ifm-dropdown-background-color: var(--card-color);
+  --ifm-dropdown-link-color: var(--text-muted);
+  --ifm-dropdown-hover-background-color: transparent;
+
+  --ifm-menu-color: var(--text-muted);
+  --ifm-menu-color-active: var(--primary-accent);
+  --ifm-menu-color-background-active: var(--surface-color);
+  --ifm-menu-color-background-hover: var(--surface-color);
+  --ifm-toc-link-color: var(--text-muted);
+
+  --ifm-card-background-color: var(--card-color);
+  --ifm-card-border-radius: var(--card-radius);
+
+  --ifm-table-border-color: var(--hairline-strong);
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-head-background: var(--surface-color);
+  --ifm-table-cell-padding: 0.6rem 0.9rem;
+
+  --ifm-alert-border-radius: var(--card-radius);
+  --ifm-alert-border-left-width: 4px;
+  --ifm-alert-shadow: none;
+
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-color: var(--text-muted);
+  --ifm-footer-link-color: var(--text-muted);
+  --ifm-footer-link-hover-color: var(--primary-accent);
+
+  --docusaurus-highlighted-code-line-bg: rgba(100, 116, 139, 0.2);
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* A blurred navbar would trap the fixed mobile sidebar inside it, so only blur on desktop. */
+@media (min-width: 997px) {
+  .navbar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.navbar__brand:hover {
+  color: var(--text-main);
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* The menu next to the title is lighter, so that the title stands out. */
+.navbar__items:not(.navbar__items--right) .navbar__link {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.dropdown__menu {
+  border: 1px solid var(--hairline);
+  border-radius: var(--card-radius);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  padding: 0.75rem 1.25rem;
+}
+
+.dropdown__link {
+  position: relative;
+  width: fit-content;
+  padding: 0.4rem 0;
+  margin: 0;
+  font-weight: 500;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  color: var(--primary-accent);
+}
+
+/* Underline that grows from the left, as in the menus of the website. */
+.dropdown__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.dropdown__link:hover::after,
+.dropdown__link--active::after {
+  transform: scaleX(1);
+}
+
+.navbar__search-input {
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface-color);
+  font-family: var(--ifm-font-family-base);
+}
+
+/* The mobile menu slides over the page, so it cannot be translucent like the navbar. */
+.navbar-sidebar {
+  background-color: var(--card-color);
+}
+
+/* ---------- Sidebar and table of contents ---------- */
+
+.theme-doc-sidebar-container {
+  border-right-color: var(--hairline) !important;
+  background: var(--navbar-color);
+}
+
+.menu {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.menu__link {
+  border-radius: 8px;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+  background: linear-gradient(var(--primary-accent), var(--primary-accent)) left center / 3px 55%
+      no-repeat,
+    var(--surface-color);
+}
+
+/* The background keeps the neurons from crossing the text. */
+.table-of-contents {
+  font-size: 0.82rem;
+  background: var(--navbar-color);
+  border-radius: var(--card-radius);
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+/* ---------- Documents ---------- */
+
+/* The text of each document sits on a card, like the text blocks of the website. */
+.theme-doc-markdown {
+  background: var(--card-color);
+  border: 1px solid var(--hairline);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 2.5rem 3rem;
+}
+
+@media (max-width: 996px) {
+  .theme-doc-markdown {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+.theme-doc-markdown p,
+.theme-doc-markdown li {
+  color: var(--text-muted);
+}
+
+.theme-doc-markdown strong {
+  color: var(--text-main);
+}
+
+.theme-doc-markdown h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  /* Room below the letters, or the gradient cuts the bottom of the "g" */
+  padding-bottom: 0.15em;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-doc-markdown h2,
+.theme-doc-markdown h3,
+.theme-doc-markdown h4 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.theme-doc-markdown h2 {
+  font-size: 1.5rem;
+}
+
+.theme-doc-markdown h3 {
+  font-size: 1.15rem;
+}
+
+.theme-doc-markdown h4 {
+  font-size: 1rem;
+}
+
+/* Links in the text. Cards and heading anchors are links too, and keep their own style. */
+.theme-doc-markdown :is(p, li, td) a:not(.card) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--secondary-accent);
+  text-underline-offset: 3px;
+}
+
+.theme-doc-markdown :is(p, li, td) a:not(.card):hover {
+  text-decoration-color: currentColor;
+}
+
+.theme-doc-markdown :not(pre) > code {
+  background: var(--surface-color);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-main);
+}
+
+/* Centred, and scrolled sideways when it does not fit the page. */
+.theme-doc-markdown table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 auto var(--ifm-spacing-vertical);
+  font-size: 0.88rem;
+}
+
+.theme-doc-markdown thead tr {
+  border-bottom: none;
+}
+
+.theme-doc-markdown th {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.theme-doc-markdown td {
+  color: var(--text-muted);
+}
+
+.theme-doc-markdown .alert {
+  --ifm-alert-padding-vertical: 1rem;
+  --ifm-alert-padding-horizontal: 1.25rem;
+}
+
+/* Pictures that have a white background of their own. */
+.imageFrame {
+  background: #ffffff;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--card-radius);
+  padding: 1rem;
+}
+
+/* ---------- Cards and page navigation ---------- */
+
+.card {
+  position: relative;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Bar that grows along the top of the card, as in the website. */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+a.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--card-shadow-hover);
+}
+
+a.card:hover::before {
+  transform: scaleX(1);
+}
+
+.pagination-nav__link {
+  background: var(--card-color);
+  border: 1px solid var(--hairline);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.pagination-nav__label {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.breadcrumbs__link {
+  font-size: 0.82rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--hairline);
+  background: linear-gradient(to top, var(--surface-color), transparent);
+  font-size: 0.9rem;
+  padding: 3rem 5%;
+}
+
+/* On narrow windows the link is a block, which has to be centred like the text below it. */
+.footer__link-item {
+  margin-inline: auto;
+}
+
+[data-theme='dark'] .footer {
+  background: linear-gradient(to top, var(--card-color), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .pagination-nav__link,
+  .dropdown__link::after {
+    transition: none;
+  }
+
+  a.card:hover,
+  .pagination-nav__link:hover {
+    transform: none;
+  }
 }

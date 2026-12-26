@@ -1,24 +1,25 @@
 ---
 sidebar_position: 3
-sidebar_label: External TTL
 description: Description of the external TTL valve control interface
+title: Harp Olfactometer External TTL
+sidebar_label: External TTL
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 
-# External TTL
+# Harp Olfactometer External TTL
 ---
 
-# TTL Inputs
+## TTL Inputs
 
-The olfactometer is able to receive digital input signals, allowing external control of all odor, check and end valves via TTL pulses when the corresponding mode is enabled. This external valve control interface overrides the software-based control, enabling integration with widely used open-source development boards like Arduino or Raspberry Pi. These boards can interface with the olfactometer to regulate valve operation, either independently or in conjunction with the GUI and other software-based control methods.
+The olfactometer is able to receive digital input signals, allowing external control of the odor and end valves via TTL pulses when the corresponding mode is enabled. This external valve control interface overrides the software-based control, enabling integration with widely used open-source development boards like Arduino or Raspberry Pi. These boards can interface with the olfactometer to regulate valve operation, either independently or in conjunction with the GUI and other software-based control methods.
 
 ---
 
 ## Screw Terminal
 
-A eight pin screw terminal is available at the back panel of the olfactometer device (below in blue) <!--(for v3.x a eleven pin screw terminal is available).-->
+An eight pin screw terminal is available at the back panel of the olfactometer device (below in blue) <!--(for v3.x a eleven pin screw terminal is available).-->
 
 <br />
 
@@ -26,8 +27,8 @@ A eight pin screw terminal is available at the back panel of the olfactometer de
 <ThemedImage
   alt="Back panel external connector"
   sources={{
-    light: useBaseUrl('/olf/back_panel_ext_ctrl.svg'),
-    dark: useBaseUrl('/olf/back_panel_ext_ctrl_dark.svg'),
+    light: useBaseUrl('/img/devices/olfactometer/back_panel_ext_ctrl.svg'),
+    dark: useBaseUrl('/img/devices/olfactometer/back_panel_ext_ctrl_dark.svg'),
   }}
 />
 </center>
@@ -36,7 +37,7 @@ A eight pin screw terminal is available at the back panel of the olfactometer de
 <br />
 
 
-The available pins can be used to control the odor valves inside the olfactometer, as well as the end valve, flush valve and the check valves (≥v2.0).
+The available pins can be used to control the odor valves inside the olfactometer, as well as the end valve.
 
 A 3.3 V or 5 V digital signal can be used to control these valves. A logic HIGH value opens the valve, while a logic LOW value closes it. 
 

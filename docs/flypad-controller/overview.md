@@ -1,6 +1,8 @@
 ---
 sidebar_position: 1
-title: Device Overview
+title: Harp FlyPAD Controller
+sidebar_label: Device Overview
+description: 'Acquisition and multiplexing board of the flyPAD system: architecture, mode of operation, connectors and specifications.'
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
@@ -13,7 +15,7 @@ import ThemedImage from '@theme/ThemedImage';
 
 The Harp FlyPAD Controller is a [Harp Standard](https://harp-tech.org/) device developed at the Champalimaud Foundation. It is the acquisition and
 multiplexing board of the **flyPAD** (*fly Proboscis and Activity Detector*) system, a
-capacitance based method to automatically monitor and quantify feeding behaviour in
+capacitance based method to automatically monitor and quantify feeding behavior in
 *Drosophila*, originally described in
 [Itskov *et al.*, Nature Communications 5:4560 (2014)](https://www.nature.com/articles/ncomms5560).
 
@@ -25,6 +27,16 @@ as a Harp device. This adds hardware time-stamping of every capacitance sample, 
 synchronization with the remaining Harp devices of the rig, and digital inputs and outputs that
 can be used to align the feeding data with other events of the experiment, for example.
 
+<br />
+
+<center>
+<img
+  width="480"
+  alt="Harp FlyPAD Controller in its enclosure"
+  src={useBaseUrl('/img/devices/flypad-controller/device.webp')}
+/>
+</center>
+
 ---
 
 ## Architecture
@@ -33,7 +45,7 @@ The flyPAD system is organized in two layers: the **behavioral arenas**, which p
 capacitance measurement, and the **Harp FlyPAD Controller**, which multiplexes and streams the
 readings.
 
-The supported arenas are composed by a single board with four independent arenas each one with **two independent food
+The supported arenas are composed of a single board with four independent arenas each one with **two independent food
 channels**. Each channel is a pair of concentric electrodes:
 
 - an outer annular *fly* electrode (10 mm outer diameter, 3 mm inner diameter), on which the
@@ -88,7 +100,7 @@ can be aligned offline with the data of any other Harp device sharing the same c
 ## Connectivity
 
 - **State LED [STATE]**: Green LED Harp status indicator
-- **Digital IN/OUT [IN/OUT]** 1x Screw terminal for 2x outputs and 2x inputs (digital 5V tolerant) 
+- **Digital IN/OUT [IN/OUT]:** 1x Screw terminal for 4x outputs and 2x inputs (digital 5V tolerant) 
 - **Clock Sync Input [CLKIN]:** 1x Stereo jack clock input
 - **Computer Interface [USB]:** 1x USB Type-C
 - **Arenas Connectors**: 8x IDC connectors for each one of the quad arenas
@@ -99,7 +111,7 @@ can be aligned offline with the data of any other Harp device sharing the same c
 <img
   width="600"
   alt="Harp FlyPAD Controller board"
-  src={useBaseUrl('/img/devices/flypad_controller_pcb.png')}
+  src={useBaseUrl('/img/devices/flypad-controller/pcb.webp')}
 />
 </center>
 

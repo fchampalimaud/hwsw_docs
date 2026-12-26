@@ -9,18 +9,21 @@ its own sidebar and its own entry on the homepage index:
 
 ```
 docs/
-├── olfactometer/       # Harp Olfactometer (published)
-├── flypad-controller/  # Harp Flypad Controller (placeholder)
-└── current-driver/     # Harp Current Driver (placeholder)
+├── olfactometer/       # Harp Olfactometer
+├── flypad-controller/  # Harp FlyPAD Controller
+├── current-driver/     # Harp Current Driver
+├── tec-controller/     # Harp TEC Controller
+├── syringe-pump/       # Harp Syringe Pump
+└── fish-feeder/        # Harp Fish Feeder
 ```
 
 The homepage (`src/pages/index.tsx`) lists the devices as cards, and the navbar
-"Devices" dropdown and the footer are generated from the same list.
+"Devices" dropdown is generated from the same list.
 
 ### Adding a New Device
 
 1. Create `docs/<device-id>/` with at least an `overview.md` (use one of the
-   placeholder devices as a template).
+   existing devices as a template).
 2. Add a sidebar for that folder in `sidebars.ts`:
 
    ```ts
@@ -28,10 +31,15 @@ The homepage (`src/pages/index.tsx`) lists the devices as cards, and the navbar
    ```
 
 3. Add an entry to `src/data/devices.ts`. This single entry feeds the homepage
-   card, the navbar dropdown and the footer links.
+   card and the navbar dropdown.
 
-Device specific static assets (images, diagrams) go under `static/<device-id>/`
-and are referenced with `useBaseUrl('/<device-id>/<file>')`.
+The pictures of a device go under `static/img/devices/<device-id>/` and are
+referenced with `useBaseUrl('/img/devices/<device-id>/<file>')`:
+
+- `device.webp`: picture of the whole device, also used on the homepage;
+- `pcb.webp`: picture of the electronic board;
+- photos, renders and screenshots are WebP, and line drawings are SVG;
+- the dark mode version of a picture has the same name, ending in `_dark`.
 
 ## Pre-requisites
 

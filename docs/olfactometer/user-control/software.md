@@ -1,10 +1,11 @@
 ---
 sidebar_position: 2
-sidebar_label: Software
 description: Software interfaces available for the Harp Olfactometer
+title: Harp Olfactometer Software
+sidebar_label: Software
 ---
 
-# Software
+# Harp Olfactometer Software
 
 ---
 

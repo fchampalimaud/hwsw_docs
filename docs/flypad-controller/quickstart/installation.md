@@ -1,17 +1,18 @@
 ---
 sidebar_position: 1
-sidebar_label: Installation
 description: Initial hardware and software setup description
+title: Harp FlyPAD Controller Installation
+sidebar_label: Installation
 ---
 
-# Installation
+# Harp FlyPAD Controller Installation
 
 ---
 
 ## Hardware
 
-### Step 1: Behavioural Arenas Connection
-1. Connect each behavioural arena to the corresponding connector of the FlyPAD Controller.
+### Step 1: Behavioral Arenas Connection
+1. Connect each behavioral arena to the corresponding connector of the FlyPAD Controller.
 2. Up to **32 dual-channel arenas** can be connected to a single controller. Arenas are addressed
    individually, so unused positions can be left free.
 
@@ -22,7 +23,7 @@ between arenas and connectors, as it is needed to identify the animals during th
 :::
 
 ### Step 2: Clock Synchronization
-1. If using a Harp clock synchronizer board, connect the correspondent audio cable to the
+1. If using a Harp clock synchronizer board, connect the corresponding audio cable to the
    **clock sync (CLK SYNC)** input.
 
 ### Step 3: USB connection

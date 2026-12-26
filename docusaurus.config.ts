@@ -35,9 +35,17 @@ const config: Config = {
     locales: ['en'],
   },
 
+  // Same fonts as the Hardware and Software Platform website.
+  stylesheets: [
+    'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;700&display=swap',
+  ],
+
   plugins: [
     require.resolve('docusaurus-lunr-search')
   ],
+
+  // Updates the year of the footer when a page is opened.
+  clientModules: ['./src/clientModules/footerYear.ts'],
 
   presets: [
     [
@@ -55,8 +63,13 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    // Picture shown when a page is shared in a chat or social network.
+    image: 'img/social_card.png',
+    colorMode: {
+      // Light is the look of the main website.
+      defaultMode: 'light',
+      respectPrefersColorScheme: false,
+    },
     navbar: {
       title: 'Devices Docs',
       logo: {
@@ -76,6 +89,11 @@ const config: Config = {
           })),
         },
         {
+          href: 'https://www.cf-hw.org/',
+          label: 'cf-hw.org',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/fchampalimaud/hwsw_docs',
           label: 'GitHub',
           position: 'right',
@@ -83,30 +101,14 @@ const config: Config = {
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
         {
-          title: 'Devices',
-          items: devices.map((device) => ({
-            label: device.title,
-            to: deviceDocPath(device),
-          })),
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'More from us on GitHub',
-              href: 'https://github.com/fchampalimaud/',
-            },
-            {
-              label: 'Official site',
-              href: 'https://www.cf-hw.org/',
-            },
-          ],
+          label: 'www.cf-hw.org',
+          href: 'https://www.cf-hw.org/',
         },
       ],
-      copyright: `© 2024-${new Date().getFullYear()} Hardware and Software Platform, Champalimaud Foundation`,
+      copyright: `© <span id="footer-year">${new Date().getFullYear()}</span> Hardware and Software Platform | Champalimaud Foundation`,
     },
     prism: {
       theme: prismThemes.github,

@@ -1,10 +1,11 @@
 ---
 sidebar_position: 1
-sidebar_label: Installation
 description: Initial hardware and software setup description
+title: Harp Current Driver Installation
+sidebar_label: Installation
 ---
 
-# Installation
+# Harp Current Driver Installation
 
 ---
 
@@ -22,7 +23,7 @@ Check the maximum current of the LED in its datasheet before enabling the output
 :::
 
 ### Step 2: Clock Synchronization
-1. If using a Harp clock synchronizer board, connect the correspondent audio cable to the
+1. If using a Harp clock synchronizer board, connect the corresponding audio cable to the
    **clock sync (CLKIN)** input.
 
 ### Step 3: Power Connection

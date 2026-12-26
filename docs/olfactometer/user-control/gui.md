@@ -1,13 +1,14 @@
 ---
 sidebar_position: 1
-sidebar_label: GUI
 description: Multi-platform, user-friendly olfactometer Graphic User Interface (GUI)
+title: Harp Olfactometer GUI
+sidebar_label: GUI
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 
-# GUI
+# Harp Olfactometer GUI
 ---
 
 ## GUI
@@ -25,9 +26,9 @@ Go to the [Releases](https://github.com/harp-tech/device.olfactometer/releases) 
 Releases with tags starting with `fw` are for the firmware and are not applicable for the GUI.
 :::
 
-Currently there are x64 builds for Windows, Linux and MacOS (both Intel and Apple Silicon).
+Currently there are x64 builds for Windows, Linux and macOS (both Intel and Apple Silicon).
 
-On Windows, the GUI has an installer that will install the application and create a shortcut on the Start Menu. On Linux, the GUI is distributed as a `.tar.gz` file that can be extracted and run from any location and on MacOS, the GUI is distributed as a `.zip` file that can be extracted and run from any location.
+On Windows, the GUI has an installer that will install the application and create a shortcut on the Start Menu. On Linux, the GUI is distributed as a `.tar.gz` file that can be extracted and run from any location and on macOS, the GUI is distributed as a `.zip` file that can be extracted and run from any location.
 
 ---
 
@@ -43,8 +44,8 @@ The GUI is divided into the following sections:
 <ThemedImage
   alt="GUI Interface"
   sources={{
-    light: useBaseUrl('/gui/gui-interface-light.png'),
-    dark: useBaseUrl('/gui/gui-interface-dark.png'),
+    light: useBaseUrl('/img/devices/olfactometer/gui_interface.webp'),
+    dark: useBaseUrl('/img/devices/olfactometer/gui_interface_dark.webp'),
   }}
 />
 
@@ -69,8 +70,8 @@ The configuration section can be seen in the image below:
 <ThemedImage
   alt="GUI Configuration"
   sources={{
-    light: useBaseUrl('/gui/gui-configuration-light.png'),
-    dark: useBaseUrl('/gui/gui-configuration-dark.png'),
+    light: useBaseUrl('/img/devices/olfactometer/gui_configuration.webp'),
+    dark: useBaseUrl('/img/devices/olfactometer/gui_configuration_dark.webp'),
   }}
 />
 
@@ -88,7 +89,7 @@ This section allows you to configure the events that will be triggered by the ol
 
 #### Mimic Valves
 
-This sections allows you to configure mimicked output behavior to the digital outputs. You can set the combobox value for `Valve 0` to `Mimic to Digital Output 0` or `Mimic to Digital Output 1`, for example.
+This section allows you to configure mimicked output behavior to the digital outputs. You can set the combobox value for `Valve 0` to `Mimic to Digital Output 0` or `Mimic to Digital Output 1`, for example.
 
 #### Input/Output
 

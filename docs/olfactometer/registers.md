@@ -1,7 +1,10 @@
 ---
 sidebar_position: 4
+title: Harp Olfactometer Registers
+sidebar_label: Device Registers
+description: 'Registers of the Harp Olfactometer. Flow, valves, digital inputs and outputs, and calibration.'
 ---
-# Device Registers
+# Harp Olfactometer Registers
 
 ---
 
@@ -11,9 +14,8 @@ sidebar_position: 4
 The [Harp protocol](https://harp-tech.org/protocol/BinaryProtocol-8bit.html) relies on registers with specific functionalities and data types, and are essentially used to exchange information with the device.
 
 The Harp Olfactometer device registers can be found on this [yaml file](https://github.com/harp-tech/device.olfactometer/blob/main/device.yml). 
-These registers names are the one that are uses by the software and will be described here for an easy digestion.
 
-These register names are used by the [software](./user-control/software.md) and will be described here according with their functionality, for quick reference and easier understanding.
+These register names are used by the [software](./user-control/software.md) and will be described here according to their functionality, for quick reference and easier understanding.
 
 Some registers support multiple states, by using bit masks, where each bit represents a specific state. In contrast, group masks are typically used for configuration, allowing only one state to be active at a time.
 
@@ -33,20 +35,20 @@ The olfactometer continuously measures the flow in each channel using a dedicate
 
 
 The registers `Channel0ActualFlow`, `Channel1ActualFlow`, `Channel2ActualFlow`, `Channel3ActualFlow` and `Channel4ActualFlow` provide the actual flow for each channel. 
-These values corresponds to the flow in mL/min after interpolation of the calibration values and temperature compensation.
+These values correspond to the flow in mL/min after interpolation of the calibration values and temperature compensation.
 
 
 :::tip[events]
-If no events are received from the `ChannelActualFlow` and/or `Flowmeter` registers, ensure that the correspondent bits of the `OlfactometerEvents` register bit mask are set, specifically the `Flowmeter`(0x1) and `ChannelActualFlow`(0x4).
+If no events are received from the `ChannelActualFlow` and/or `Flowmeter` registers, ensure that the corresponding bits of the `EnableEvents` register bit mask are set, specifically the `Flowmeter`(0x1) and `ChannelActualFlow`(0x4).
 :::
 
 ---
 
 ## Valves control
 
-There are essentially three types of valves that can be configure through the Harp Olfactometer:
+There are essentially three types of valves that can be configured through the Harp Olfactometer:
 - Odor valves - Up to four odor valves can be controlled. These valves are housed within the device and direct the flow to the odor output channels.
-- Check valves - Up to four odor valves can be controlled. Typically located before the mixing manifold and after the odor vials (available only on hardware versions 2.x).
+- Check valves - Up to four check valves can be controlled. Typically located before the mixing manifold and after the odor vials (available only on hardware versions 2.x).
 - End valves - A maximum of two end valves can be controlled. Positioned as close as possible to the final odor release, these valves minimize odor delivery latency.
 
 
@@ -74,7 +76,7 @@ The bit mask for all the valves is common across all the valves registers. Below
 
 The odor valves can be controlled through the registers `ValveSet`, `ValveClear`,`ValveToggle`,`ValveState` and `OdorValveState`.
 
-For each one of these registers, you can set the correspondent [bit mask](#valves-bit-mask) for the valve(s) you need to configure. 
+For each one of these registers, you can set the corresponding [bit mask](#valves-bit-mask) for the valve(s) you need to configure. 
 
 :::note[state registers]
 State registers enable setting and clearing multiple states simultaneously, which is especially useful for precise timing, e.g. when the user needs to switch multiple valves with different states at the same time.
@@ -84,21 +86,21 @@ State registers enable setting and clearing multiple states simultaneously, whic
 
 The check valves can be controlled through the registers `ValveSet`, `ValveClear`,`ValveToggle`,`ValveState` and `CheckValveState`.
 
-For each one of these registers, you can set the correspondent [bit mask](#valves-bit-mask) for the valve(s) you need to configure. 
+For each one of these registers, you can set the corresponding [bit mask](#valves-bit-mask) for the valve(s) you need to configure. 
 
 ### End valves
 
 The end valves can be controlled through the registers `ValveSet`, `ValveClear`,`ValveToggle`,`ValveState` and `EndValveState`.
 
-For each one of these registers, you can set the correspondent [bit mask](#valves-bit-mask) for the valve(s) you need to configure. 
+For each one of these registers, you can set the corresponding [bit mask](#valves-bit-mask) for the valve(s) you need to configure. 
 
 
 ### Pulse mode
 
-A hardware-generated pulse can be pre-set for each valve and will be triggered when the valve is activated. The pulse duration can be configured from 1 and 65355 ms in the following  registers:
-- Odor valves: `Valve0PulseDuration`, `Valve1PulseDuration`, `Valve2PulseDuration`, `Valve3PulseDuration` and `Valve4PulseDuration`.
+A hardware-generated pulse can be pre-set for each valve and will be triggered when the valve is activated. The pulse duration can be configured from 1 to 65535 ms in the following registers:
+- Odor valves: `Valve0PulseDuration`, `Valve1PulseDuration`, `Valve2PulseDuration` and `Valve3PulseDuration`.
 - End valves: `EndValve0PulseDuration` and `EndValve1PulseDuration`.
-- Check valves: `CheckValve0DelayPulseDuration`, `CheckValve1DelayPulseDuration`, `CheckValve2DelayPulseDuration`, `CheckValve3DelayPulseDuration` and `CheckValve4DelayPulseDuration`.
+- Check valves: `CheckValve0DelayPulseDuration`, `CheckValve1DelayPulseDuration`, `CheckValve2DelayPulseDuration` and `CheckValve3DelayPulseDuration`.
 
 To enable this functionality, the corresponding valve must be configured using the valves [bit mask](#valves-bit-mask) through the `EnableValvePulse` register.
 
@@ -120,7 +122,7 @@ You can find the available valve configuration options and their expected behavi
 <br />
 
 :::note[pulse and sync simultaneously]
-The check valves can also be synced when the correspondent odor valve is in pulse modes and the additional delay can also be added. 
+The check valves can also be synced when the corresponding odor valve is in pulse mode and the additional delay can also be added. 
 :::
 
 :::info[pulse duration > delay]
@@ -135,9 +137,9 @@ Two digital outputs and one digital input are available in the front panel BNCs.
 
 ### Digital outputs
 
-The digital outputs valves can be controlled through the registers `DigitalOutputSet`, `DigitalOutputClear`,`DigitalOutputToggle` and `DigitalOutputState`.
+The digital outputs can be controlled through the registers `DigitalOutputSet`, `DigitalOutputClear`,`DigitalOutputToggle` and `DigitalOutputState`.
 
-For each one of these registers, you can set the correspondent bit mask for the digital output(s) you need to configure: 
+For each one of these registers, you can set the corresponding bit mask for the digital output(s) you need to configure: 
 
 | Name       | Hex mask  | Binary mask     |
 |------------| ----------|-----------------|
@@ -147,21 +149,21 @@ For each one of these registers, you can set the correspondent bit mask for the 
 
 ### Digital input
 
-The digital input can be configured using the `DI0TriggerConfig` register with the following options:
+The digital input can be configured using the `DI0Trigger` register with the following options:
 - `Sync`: An event is generated and stored in the `DI0State` register each time a rising or falling edge is detected in the input signal.
 - `EnableFlowWhileHigh`: The input signal controls the flow enable state. When the signal is high, the flow is enabled; when low, the flow is disabled.
 - `ValveToggle`: It allows to control the toggling of end valve 0.
 
 
 :::tip[events]
-If no events are received from the `DI0State` register, ensure that the correspondent bit of the `OlfactometerEvents` register bit mask is set, specifically the `DI0Trigger`(0x2).
+If no events are received from the `DI0State` register, ensure that the corresponding bit of the `EnableEvents` register bit mask is set, specifically the `DI0Trigger`(0x2).
 :::
 
 ### Mimic 
 
-Mimic register allow users to route the internal electrical valve control signals to the digital outputs, e.g. for synchronization with PID readings.
+The mimic registers allow users to route the internal electrical valve control signals to the digital outputs, e.g. for synchronization with PID readings.
 
-Each valve control signal has a corresponding mimic register: `MimicValve0`, `MimicValve1`, `MimicValve2`, `MimicValve3`, `MimicCheckValve0`, `MimicCheckValve1`, `MimicCheckValve2`, `MimicCheckValve3`, `MimicEndValve0` and `MimicEndValve1`with the following bit mask:
+Each valve control signal has a corresponding mimic register: `MimicValve0`, `MimicValve1`, `MimicValve2`, `MimicValve3`, `MimicCheckValve0`, `MimicCheckValve1`, `MimicCheckValve2`, `MimicCheckValve3`, `MimicEndValve0` and `MimicEndValve1` with the following bit mask:
 
 | Name       | Hex mask  | Binary mask     |
 |------------| ----------|-----------------|
@@ -175,7 +177,7 @@ Each valve control signal has a corresponding mimic register: `MimicValve0`, `Mi
 
 The proportional valves and corresponding flow meters or the digital mass flow controllers, are factory calibrated, with calibration parameters stored in the device's internal EEPROM.
 
-However, the user have the option to override this calibration, which will modify the interpolation values used to calculate the flow output.
+However, the user has the option to override this calibration, which will modify the interpolation values used to calculate the flow output.
 
 
 ### User calibration
